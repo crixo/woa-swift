@@ -1,7 +1,8 @@
 # Sparkle updates
 
 WOA links Sparkle from Swift Package Manager and configures it in
-[`Info.plist`](../src/WOA/Resources/Info.plist). The app starts the updater at
+[`Info.plist`](../src/WOA/Resources/Info.plist). The app-shell updater in
+[`Application/`](../src/WOA/Application/) starts at
 launch. Automatic checks are enabled with a 24-hour scheduled interval, and
 the app menu provides **Check for Updates…**.
 

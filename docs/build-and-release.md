@@ -76,6 +76,7 @@ bash scripts/release/full-release-orchestration.sh \
   --scheme WOA \
   --project src/WOA.xcodeproj \
   --app-name WOA \
+  --ed-key-file ~/certificates/sparkle_ed_private_key \
   --dry-run
 ```
 
@@ -115,7 +116,8 @@ After reviewing the rehearsal, run the same command without `--dry-run`:
 bash scripts/release/full-release-orchestration.sh \
   --scheme WOA \
   --project src/WOA.xcodeproj \
-  --app-name WOA
+  --app-name WOA \
+  --ed-key-file ~/certificates/sparkle_ed_private_key
 ```
 
 This changes local and remote GitHub state. The sequence is: preflight; version

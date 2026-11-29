@@ -218,16 +218,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		011BB6DBE231C444B4E050DA /* Repositories */ = {
-			isa = PBXGroup;
-			children = (
-				19E0A4BC115F3429CA90AB58 /* TableRepository.swift */,
-				B6F0B83E842A9D8E705D14D6 /* PatientRepository.swift */,
-				AA0200000000000000000002 /* DatabaseMigrationRepository.swift */,
-			);
-			path = Repositories;
-			sourceTree = "<group>";
-		};
 		0F3332EFD009FD3B5CCA49F1 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -244,38 +234,6 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		361A96287B469014303ADA68 /* Views */ = {
-			isa = PBXGroup;
-			children = (
-				B12000000000000000000003 /* SettingsView.swift */,
-				6B9736133060772F002FB511 /* AnamnesiRemotaAddView.swift */,
-				C9D8E7F6A5B4C3D2E1F0A9B7 /* AnamnesiRemotaDetailEditView.swift */,
-				7C17D29FFBC97B690B9BED19 /* SettingsWidgetView.swift */,
-				6B97361730607ABE002FB511 /* ConsultoAddView.swift */,
-				6B973615306078F2002FB511 /* ConsultoDetailView.swift */,
-				6BA1FD7D308D412100092371 /* ConsultoEditView.swift */,
-				A11CE0000000000000000004 /* DatabaseManagementView.swift */,
-				7CAB1C136951FAC067E19C11 /* DatabaseSelectorView.swift */,
-				AA0500000000000000000002 /* MigrationHistoryView.swift */,
-				6B97362130607DA8002FB511 /* EsameAddView.swift */,
-				6B97362330607DD5002FB511 /* EsameDetailEditView.swift */,
-				8DB3BF7C16A019C90F8DA970 /* LaunchScreenView.swift */,
-				A11CE0000000000000000003 /* MainNavigationView.swift */,
-				B34CB7CFAFD6C7DAF10B2EAD /* MainView.swift */,
-				1A2B3C4D5E6F7A8B9C0D1E2F /* PazienteAddView.swift */,
-				3EBD0B2AEF01C055EF0C0EF9 /* PazienteDetailView.swift */,
-				6BD4980C3078337400754FB9 /* PazienteEditView.swift */,
-				7A8E64F9AA364459DA7B9AA3 /* PazienteSearchView.swift */,
-				7B3A5A7D8F4E9C6B2A1D0E3F /* LastModifiedPatientsView.swift */,
-				1F62778F6D0EA0CB36A487CA /* TableStatusView.swift */,
-				6B97361930607C21002FB511 /* TrattamentoAddView.swift */,
-				6B97361B30607C73002FB511 /* TrattamentoDetailEditView.swift */,
-				6B97361D30607D36002FB511 /* ValutazioneAddView.swift */,
-				6B97361F30607D63002FB511 /* ValutazioneDetailEditView.swift */,
-			);
-			path = Views;
-			sourceTree = "<group>";
-		};
 		3F1D2A4B6C8E0F1A3B5D7E9C /* DesignSystem */ = {
 			isa = PBXGroup;
 			children = (
@@ -288,45 +246,342 @@
 		572DBB1F6037B9A2232570A0 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				6900B3D0AFD3A779E8390DDD /* DatabaseConnection.swift */,
 				E8810C7A02BA28A9C1525CAB /* AppSettings.swift */,
-				CC15800193813A517BDC67EE /* TableInfo.swift */,
-				6EE4A06DA7FCE2E7700759BE /* PatientSearchResult.swift */,
-				4F5E6D7C8B9A0E1F2D3C4B5A /* PatientCreateRequest.swift */,
-				9C8B7A6F5E4D3C2B1A0F9E8D /* LookupProvince.swift */,
-				6AAA6146CE03C9DC44FE980B /* PatientDetail.swift */,
-				AA0100000000000000000002 /* DatabaseMigration.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
 		};
-		66A6CF0333FEC5FF7999C4F8 /* ViewModels */ = {
+		6B258EFB30BC9FFA0010314D /* Pazienti */ = {
 			isa = PBXGroup;
 			children = (
-				B12000000000000000000004 /* SettingsViewModel.swift */,
-				6B4A9B543070F1AE00B31881 /* _protocols */,
-				6B5618813067E1D000DB86EE /* AnamnesiRemotaAddViewModel.swift */,
-				A7B6C5D4E3F2A1B0C9D8E7F5 /* AnamnesiRemotaDetailViewModel.swift */,
-				6B56187F3067E1C900DB86EE /* ConsultoAddViewModel.swift */,
-				6B5618733067E18500DB86EE /* ConsultoDetailViewModel.swift */,
-				6BA1FD7B308D3F7900092371 /* ConsultoEditViewModel.swift */,
-				C2A1C0DE0000000000000002 /* DatabaseManagementViewModel.swift */,
-				AA0400000000000000000002 /* MigrationHistoryViewModel.swift */,
-				6B56187B3067E1B500DB86EE /* EsameAddViewModel.swift */,
-				6B56187D3067E1C200DB86EE /* EsameDetailEditViewModel.swift */,
+				6B258F0630BCB2060010314D /* Models */,
+				6B258F0730BCB20F0010314D /* Views */,
+				6B258F0830BCB2240010314D /* ViewModels */,
+				6B258F0930BCB3490010314D /* Repositories */,
+			);
+			path = Pazienti;
+			sourceTree = "<group>";
+		};
+		6B258EFC30BCB0590010314D /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				841E2099FACAFAD0EADBCE07 /* WOA.swift */,
+				B34CB7CFAFD6C7DAF10B2EAD /* MainView.swift */,
+				A11CE0000000000000000003 /* MainNavigationView.swift */,
+				8DB3BF7C16A019C90F8DA970 /* LaunchScreenView.swift */,
+				8A9C7B6F5E4D3C2B1A0F9E8D /* DataChangeCoordinator.swift */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		6B258EFD30BCB06A0010314D /* Consulto */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F0B30BCB3730010314D /* Views */,
+				6B258F0A30BCB36B0010314D /* ViewModels */,
+			);
+			path = Consulto;
+			sourceTree = "<group>";
+		};
+		6B258EFE30BCB0790010314D /* AnamnesiRemota */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F0D30BCB3DC0010314D /* Views */,
+				6B258F0C30BCB3D30010314D /* ViewModels */,
+			);
+			path = AnamnesiRemota;
+			sourceTree = "<group>";
+		};
+		6B258EFF30BCB0840010314D /* Trattamento */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F0F30BCB41B0010314D /* Views */,
+				6B258F0E30BCB4170010314D /* ViewModels */,
+			);
+			path = Trattamento;
+			sourceTree = "<group>";
+		};
+		6B258F0030BCB0900010314D /* Valutazione */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F1130BCB4390010314D /* Views */,
+				6B258F1030BCB4340010314D /* ViewModels */,
+			);
+			path = Valutazione;
+			sourceTree = "<group>";
+		};
+		6B258F0130BCB09E0010314D /* Esame */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F1330BCB4590010314D /* Views */,
+				6B258F1230BCB4550010314D /* ViewModels */,
+			);
+			path = Esame;
+			sourceTree = "<group>";
+		};
+		6B258F0230BCB0AB0010314D /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				572DBB1F6037B9A2232570A0 /* Models */,
+				6B258F1B30BCC54C0010314D /* Views */,
+				6B258F1A30BCC53B0010314D /* ViewModels */,
+				6B258F1C30BCC55C0010314D /* Services */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		6B258F0330BCB0C40010314D /* Database */ = {
+			isa = PBXGroup;
+			children = (
+				6B258F1630BCC3E30010314D /* Models */,
+				6B258F1530BCC3D50010314D /* Views */,
+				6B258F1430BCC3C30010314D /* ViewModels */,
+				6B258F1730BCC42A0010314D /* Repositories */,
+				6B258F1830BCC45B0010314D /* Services */,
+				6B258F1930BCC4D90010314D /* Utilities */,
+			);
+			path = Database;
+			sourceTree = "<group>";
+		};
+		6B258F0530BCB0E60010314D /* Infrastracture */ = {
+			isa = PBXGroup;
+			children = (
+				6D16E0614E8990F046ED322E /* AppLogger.swift */,
+			);
+			path = Infrastracture;
+			sourceTree = "<group>";
+		};
+		6B258F0630BCB2060010314D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9C8B7A6F5E4D3C2B1A0F9E8D /* LookupProvince.swift */,
+				4F5E6D7C8B9A0E1F2D3C4B5A /* PatientCreateRequest.swift */,
+				6AAA6146CE03C9DC44FE980B /* PatientDetail.swift */,
+				6EE4A06DA7FCE2E7700759BE /* PatientSearchResult.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6B258F0730BCB20F0010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				1A2B3C4D5E6F7A8B9C0D1E2F /* PazienteAddView.swift */,
+				3EBD0B2AEF01C055EF0C0EF9 /* PazienteDetailView.swift */,
+				6BD4980C3078337400754FB9 /* PazienteEditView.swift */,
+				7A8E64F9AA364459DA7B9AA3 /* PazienteSearchView.swift */,
+				7B3A5A7D8F4E9C6B2A1D0E3F /* LastModifiedPatientsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F0830BCB2240010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
 				2E4D5C6B7A8F9E0D1C2B3A4F /* PazienteAddViewModel.swift */,
 				D246D1CD0E6902E67DB2FD78 /* PazienteDetailViewModel.swift */,
 				6BD4980E307834E900754FB9 /* PazienteEditViewModel.swift */,
 				33CBF9C0D9FBAFD0E9C2A70F /* PazienteSearchViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F0930BCB3490010314D /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				B6F0B83E842A9D8E705D14D6 /* PatientRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		6B258F0A30BCB36B0010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6B56187F3067E1C900DB86EE /* ConsultoAddViewModel.swift */,
+				6B5618733067E18500DB86EE /* ConsultoDetailViewModel.swift */,
+				6BA1FD7B308D3F7900092371 /* ConsultoEditViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F0B30BCB3730010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6B97361730607ABE002FB511 /* ConsultoAddView.swift */,
+				6B973615306078F2002FB511 /* ConsultoDetailView.swift */,
+				6BA1FD7D308D412100092371 /* ConsultoEditView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F0C30BCB3D30010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6B5618813067E1D000DB86EE /* AnamnesiRemotaAddViewModel.swift */,
+				A7B6C5D4E3F2A1B0C9D8E7F5 /* AnamnesiRemotaDetailViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F0D30BCB3DC0010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6B9736133060772F002FB511 /* AnamnesiRemotaAddView.swift */,
+				C9D8E7F6A5B4C3D2E1F0A9B7 /* AnamnesiRemotaDetailEditView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F0E30BCB4170010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
 				6B5618753067E18B00DB86EE /* TrattamentoAddViewModel.swift */,
 				6B5618773067E19400DB86EE /* TrattamentoDetailEditViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F0F30BCB41B0010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6B97361930607C21002FB511 /* TrattamentoAddView.swift */,
+				6B97361B30607C73002FB511 /* TrattamentoDetailEditView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F1030BCB4340010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
 				6B5618713067E17100DB86EE /* ValutazioneAddViewModel.swift */,
 				6B5618793067E1A800DB86EE /* ValutazioneDetailEditViewModel.swift */,
 			);
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
-		6B48141130631AFF0048BB71 /* SharedViews */ = {
+		6B258F1130BCB4390010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6B97361D30607D36002FB511 /* ValutazioneAddView.swift */,
+				6B97361F30607D63002FB511 /* ValutazioneDetailEditView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F1230BCB4550010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6B56187B3067E1B500DB86EE /* EsameAddViewModel.swift */,
+				6B56187D3067E1C200DB86EE /* EsameDetailEditViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F1330BCB4590010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6B97362130607DA8002FB511 /* EsameAddView.swift */,
+				6B97362330607DD5002FB511 /* EsameDetailEditView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F1430BCC3C30010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				C2A1C0DE0000000000000002 /* DatabaseManagementViewModel.swift */,
+				AA0400000000000000000002 /* MigrationHistoryViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F1530BCC3D50010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				A11CE0000000000000000004 /* DatabaseManagementView.swift */,
+				7CAB1C136951FAC067E19C11 /* DatabaseSelectorView.swift */,
+				AA0500000000000000000002 /* MigrationHistoryView.swift */,
+				1F62778F6D0EA0CB36A487CA /* TableStatusView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F1630BCC3E30010314D /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				6900B3D0AFD3A779E8390DDD /* DatabaseConnection.swift */,
+				CC15800193813A517BDC67EE /* TableInfo.swift */,
+				AA0100000000000000000002 /* DatabaseMigration.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		6B258F1730BCC42A0010314D /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				19E0A4BC115F3429CA90AB58 /* TableRepository.swift */,
+				AA0200000000000000000002 /* DatabaseMigrationRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		6B258F1830BCC45B0010314D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				AA0300000000000000000002 /* DatabaseMigrationService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6B258F1930BCC4D90010314D /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				13BE1399DE8EF7E36603D099 /* AppPaths.swift */,
+				9019AD70B0677F5D3985FFE9 /* DatabaseURLProvider.swift */,
+				C506AA0F7086EA7A58F34778 /* DatabaseValidator.swift */,
+				366EDD381EF36E0F559F36DD /* DatabaseMigrator.swift */,
+				EEA0CC105F495123DC24DE40 /* DatabaseInstaller.swift */,
+				15AEF16CBBFAC57F8562AC3C /* SQLiteConnection.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		6B258F1A30BCC53B0010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				B12000000000000000000004 /* SettingsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F1B30BCC54C0010314D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				B12000000000000000000003 /* SettingsView.swift */,
+				7C17D29FFBC97B690B9BED19 /* SettingsWidgetView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		6B258F1C30BCC55C0010314D /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				131B6E7AB7533E00FFAA6399 /* ConfigurationService.swift */,
+				C2A1C0DE0000000000000004 /* AppSettingsStore.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6B258F1D30BCC6200010314D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				6B4A9B523070ED4600B31881 /* EntityAddViewModel.swift */,
+				6B4A9B553070F1C100B31881 /* EntityDetailEditViewModel.swift */,
+				6B167400308CE9C700DA8DCA /* EntityEditViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		6B258F1E30BCC6250010314D /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				6BF9B37B306721000046E378 /* EntityAddTemplate.swift */,
@@ -341,17 +596,17 @@
 				6B371E573061D795002CB617 /* SaveResultState.swift */,
 				6B7290353069440900DE838D /* SummaryRow.swift */,
 			);
-			path = SharedViews;
+			path = Views;
 			sourceTree = "<group>";
 		};
-		6B4A9B543070F1AE00B31881 /* _protocols */ = {
+		6B48141130631AFF0048BB71 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				6B4A9B523070ED4600B31881 /* EntityAddViewModel.swift */,
-				6B4A9B553070F1C100B31881 /* EntityDetailEditViewModel.swift */,
-				6B167400308CE9C700DA8DCA /* EntityEditViewModel.swift */,
+				6B258F1E30BCC6250010314D /* Views */,
+				6B258F1D30BCC6200010314D /* ViewModels */,
+				BC92EE4195E9ABB3D51AB189 /* Utilities */,
 			);
-			path = _protocols;
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		6BB8E07230AA1F5800EBE923 /* Config */ = {
@@ -362,7 +617,7 @@
 			path = Config;
 			sourceTree = "<group>";
 		};
-		6BB8E07C30AA221D00EBE923 /* swift-google-auth */ = {
+		6BB8E07C30AA221D00EBE923 /* Authentication */ = {
 			isa = PBXGroup;
 			children = (
 				6BB8E07530AA221D00EBE923 /* AuthGate.swift */,
@@ -372,22 +627,25 @@
 				6BB8E07A30AA221D00EBE923 /* KeychainStore.swift */,
 				6BB8E07B30AA221D00EBE923 /* NetworkMonitor.swift */,
 			);
-			path = "swift-google-auth";
+			path = Authentication;
 			sourceTree = "<group>";
 		};
 		7E16784D0833ACC7E50A389D /* WOA */ = {
 			isa = PBXGroup;
 			children = (
-				6BB8E07C30AA221D00EBE923 /* swift-google-auth */,
-				841E2099FACAFAD0EADBCE07 /* WOA.swift */,
-				572DBB1F6037B9A2232570A0 /* Models */,
-				66A6CF0333FEC5FF7999C4F8 /* ViewModels */,
-				361A96287B469014303ADA68 /* Views */,
-				6B48141130631AFF0048BB71 /* SharedViews */,
+				6B258EFC30BCB0590010314D /* Application */,
+				6BB8E07C30AA221D00EBE923 /* Authentication */,
+				6B258EFB30BC9FFA0010314D /* Pazienti */,
+				6B258EFE30BCB0790010314D /* AnamnesiRemota */,
+				6B258EFD30BCB06A0010314D /* Consulto */,
+				6B258F0130BCB09E0010314D /* Esame */,
+				6B258EFF30BCB0840010314D /* Trattamento */,
+				6B258F0030BCB0900010314D /* Valutazione */,
+				6B258F0330BCB0C40010314D /* Database */,
+				6B258F0230BCB0AB0010314D /* Settings */,
 				3F1D2A4B6C8E0F1A3B5D7E9C /* DesignSystem */,
-				E8C529F41B4987AF3B611E97 /* Services */,
-				011BB6DBE231C444B4E050DA /* Repositories */,
-				BC92EE4195E9ABB3D51AB189 /* Utils */,
+				6B258F0530BCB0E60010314D /* Infrastracture */,
+				6B48141130631AFF0048BB71 /* Shared */,
 				A0D77648BEA47C0A11EDD63D /* Resources */,
 			);
 			path = WOA;
@@ -413,32 +671,14 @@
 			);
 			sourceTree = "<group>";
 		};
-		BC92EE4195E9ABB3D51AB189 /* Utils */ = {
+		BC92EE4195E9ABB3D51AB189 /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
 				6BEBF6B7307591CC00D3B7B7 /* NullUtils.swift */,
 				6B7E3247306DB0D700C6A538 /* FormValidators.swift */,
 				6BF9B37D3067239B0046E378 /* StringExtensions.swift */,
-				13BE1399DE8EF7E36603D099 /* AppPaths.swift */,
-				6D16E0614E8990F046ED322E /* AppLogger.swift */,
-				9019AD70B0677F5D3985FFE9 /* DatabaseURLProvider.swift */,
-				C506AA0F7086EA7A58F34778 /* DatabaseValidator.swift */,
-				366EDD381EF36E0F559F36DD /* DatabaseMigrator.swift */,
-				EEA0CC105F495123DC24DE40 /* DatabaseInstaller.swift */,
-				15AEF16CBBFAC57F8562AC3C /* SQLiteConnection.swift */,
 			);
-			path = Utils;
-			sourceTree = "<group>";
-		};
-		E8C529F41B4987AF3B611E97 /* Services */ = {
-			isa = PBXGroup;
-			children = (
-				131B6E7AB7533E00FFAA6399 /* ConfigurationService.swift */,
-				C2A1C0DE0000000000000004 /* AppSettingsStore.swift */,
-				8A9C7B6F5E4D3C2B1A0F9E8D /* DataChangeCoordinator.swift */,
-				AA0300000000000000000002 /* DatabaseMigrationService.swift */,
-			);
-			path = Services;
+			path = Utilities;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */

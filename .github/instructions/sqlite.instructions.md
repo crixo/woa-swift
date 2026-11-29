@@ -5,6 +5,14 @@ applyTo: "**/*Database*.swift,**/*SQLite*.swift,**/*Repository*.swift,**/*Migrat
 
 # SQLite Rules
 
+## Source Placement
+
+Place database workflow code in the feature-first `Database` folder:
+models, views, view models, repositories, services, and SQLite utilities belong
+under `src/WOA/Database/`. Repository implementations for a business entity may
+remain in that entity's feature folder when the repository is owned by that
+feature, such as patient persistence under `Pazienti/Repositories/`.
+
 ## Database Location
 
 The application database lives at:

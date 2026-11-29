@@ -29,6 +29,38 @@ Rules:
 - Repositories contain persistence logic
 - Storage services manage files and directories
 
+## Feature-first source organization
+
+Organize `src/WOA` primarily by business feature or entity. A feature folder
+contains the feature's related views, view models, models, repositories,
+services, and feature-specific utilities. Preserve the existing architectural
+suffixes and file naming conventions.
+
+Examples:
+
+```text
+Pazienti/
+Consulto/
+AnamnesiRemota/
+Trattamento/
+Valutazione/
+Esame/
+Impostazioni/
+Database/
+Shared/
+Application/
+Authentication/
+DesignSystem/
+Infrastructure/
+Resources/
+```
+
+Use a cross-cutting folder only when no single feature owns the code. Do not
+restore broad root folders such as `Views`, `ViewModels`, `Models`,
+`Repositories`, `Services`, or `Utils` as the primary source organization.
+The View → ViewModel → Service → Repository → Storage dependency rule still
+applies within the feature-first structure.
+
 ## Navigation
 
 The application is a **single main-window experience**. Feature views are
@@ -261,7 +293,8 @@ For each new file created:
 2. **Add PBXBuildFile entry** in the `/* Begin PBXBuildFile section */` with:
    - Unique identifier
    - Reference to the PBXFileReference
-3. **Add to group children** in the appropriate PBXGroup (Models, Views, ViewModels, etc.)
+3. **Add to group children** in the appropriate feature or technical PBXGroup
+   (for example `Pazienti`, `Consulto`, `Database`, or `Shared`)
 4. **Add to Sources build phase** in the `/* Begin PBXSourcesBuildPhase section */`
 
 **Never skip this step.** Missing entries cause:

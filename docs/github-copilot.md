@@ -13,6 +13,15 @@
 - [`.github/prompts/`](../.github/prompts/) contains task-specific prompts;
   prompts do not replace repository-wide rules.
 
+## Source organization
+
+Source code is organized first by business feature or entity and second by
+technical purpose. Related patient, consultation, settings, database, and
+clinical files stay together under feature folders. Cross-cutting code is
+placed in `Application`, `Shared`, `DesignSystem`, `Authentication`,
+`Infrastructure`, or `Resources`. See the
+[architecture guide](architecture.md) for the complete folder map.
+
 ## Review agents
 
 The

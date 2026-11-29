@@ -10,7 +10,7 @@ Migration scripts live in [`data/migrations`](../data/migrations/). The Xcode
 project includes this directory as a folder resource in the WOA target, so the
 SQL files are copied into the app bundle's `Contents/Resources/migrations`
 directory. At runtime,
-[`DatabaseMigrationService`](../src/WOA/Services/DatabaseMigrationService.swift)
+[`DatabaseMigrationService`](../src/WOA/Database/Services/DatabaseMigrationService.swift)
 loads scripts from that bundled resource; it does not read them from a working
 tree or a user-selected folder.
 

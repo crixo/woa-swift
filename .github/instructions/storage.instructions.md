@@ -5,6 +5,13 @@ applyTo: "**/*Storage*.swift,**/*Settings*.swift,**/*Preferences*.swift,**/*Path
 
 # Storage Rules
 
+## Source Placement
+
+Feature-specific storage belongs in the owning feature folder. App-wide SQLite
+and database paths belong under `src/WOA/Database/Utilities/`; app-wide logging
+may belong under `src/WOA/Infrastructure/`. Do not reintroduce a repository-wide
+top-level `Utils` or `Services` folder.
+
 ## Application Support
 
 Application-owned files must live under:

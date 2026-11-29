@@ -1,6 +1,6 @@
 # Google authentication and Gmail service
 
-Google sign-in is implemented in `src/WOA/swift-google-auth/` using AppAuth.
+Google sign-in is implemented in `src/WOA/Authentication/` using AppAuth.
 It is optional and is disabled by default. `GmailService` can send mail when
 the user granted the Gmail send scope, but there is currently no email-sending
 workflow in the app UI.

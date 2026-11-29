@@ -1,5 +1,4 @@
----
-applyTo: "src/Views/**/*.swift, src/DesignSystem/**/*.swift"
+applyTo: "src/WOA/**/Views/**/*.swift, src/WOA/DesignSystem/**/*.swift, src/WOA/Application/**/*.swift"
 description: "Enforces responsive SwiftUI layouts for macOS applications."
 ---
 

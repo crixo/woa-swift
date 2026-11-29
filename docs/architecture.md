@@ -20,10 +20,38 @@ Not every operation currently has a separate service; some view models call
 repositories directly. Keep SQL and persistence out of SwiftUI views and use
 the closest established layer rather than adding unnecessary indirection.
 
+## Feature-first source structure
+
+The source tree is organized by business feature or entity, not as a collection
+of architecture-wide folders:
+
+```text
+Pazienti/
+Consulto/
+AnamnesiRemota/
+Trattamento/
+Valutazione/
+Esame/
+Impostazioni/
+Database/
+Shared/
+Application/
+Authentication/
+DesignSystem/
+Infrastructure/
+Resources/
+```
+
+A feature folder contains the feature's related view, view-model, model,
+repository, service, and utility files. Architectural suffixes and file names
+remain unchanged. `Shared` is for components owned by no single feature;
+`Application`, `Authentication`, `Database`, `DesignSystem`, `Infrastructure`,
+and `Resources` are technical cross-cutting folders.
+
 ## Navigation
 
-[`MainView`](../src/WOA/Views/MainView.swift) owns the navigation path and the
-shared `DataChangeCoordinator`. [`MainNavigationView`](../src/WOA/Views/MainNavigationView.swift)
+[`MainView`](../src/WOA/Application/MainView.swift) owns the navigation path and the
+shared `DataChangeCoordinator`. [`MainNavigationView`](../src/WOA/Application/MainNavigationView.swift)
 uses a `NavigationStack` and the `Hashable` `NavigationRoute` enum. Routes carry
 concrete IDs and database URLs. The toolbar provides Home and patient search;
 the stack supplies back navigation.
@@ -38,7 +66,7 @@ use only `Hashable` payloads.
 
 ## Entity-change events
 
-[`DataChangeCoordinator`](../src/WOA/Services/DataChangeCoordinator.swift)
+[`DataChangeCoordinator`](../src/WOA/Application/DataChangeCoordinator.swift)
 broadcasts typed, in-memory events after successful mutations. Events include
 the entity operation and IDs, plus the database URL. Subscribers filter by
 entity scope and database identity so unrelated writes do not trigger reloads.
@@ -49,10 +77,10 @@ described in [Migrations and audit history](migrations.md).
 
 ## Shared forms
 
-Components in [`src/WOA/SharedViews/`](../src/WOA/SharedViews/) provide shared
+Components in [`src/WOA/Shared/Views/`](../src/WOA/Shared/Views/) provide shared
 field presentation, add/edit/detail templates, date controls, action bars,
 responsive headers, and save-result presentation. `FormValidators` in
-[`src/WOA/Utils/`](../src/WOA/Utils/) provides validation helpers. Feature
+[`src/WOA/Shared/Utilities/`](../src/WOA/Shared/Utilities/) provides validation helpers. Feature
 views compose these components; entity rules belong in view models.
 
 ## SQLite and auditing

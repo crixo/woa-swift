@@ -5,6 +5,13 @@ applyTo: "**/*Tests.swift"
 
 # T***ing Rules
 
+## Source Placement
+
+Test organization may follow the owning feature or technical component. Tests
+for patient, consultation, database, settings, or shared behavior belong beside
+the feature or in a clearly named feature-focused test suite rather than in
+architecture-wide Views/Models/ViewModels folders.
+
 ## Filesystem
 
 Tests ***t not use:

@@ -68,12 +68,12 @@ assume an existing selection will survive relaunch until the code is corrected.
 
 ## Relevant implementation
 
-- [`DatabaseManagementViewModel`](../src/WOA/ViewModels/DatabaseManagementViewModel.swift)
+- [`DatabaseManagementViewModel`](../src/WOA/Database/ViewModels/DatabaseManagementViewModel.swift)
   coordinates selection, bookmark access, migration, and recovery.
-- [`DatabaseInstaller`](../src/WOA/Utils/DatabaseInstaller.swift) installs the
+- [`DatabaseInstaller`](../src/WOA/Database/Utilities/DatabaseInstaller.swift) installs the
   copy-mode database.
-- [`AppPaths`](../src/WOA/Utils/AppPaths.swift) defines app-owned storage URLs.
-- [`DatabaseValidator`](../src/WOA/Utils/DatabaseValidator.swift) checks the
+- [`AppPaths`](../src/WOA/Database/Utilities/AppPaths.swift) defines app-owned storage URLs.
+- [`DatabaseValidator`](../src/WOA/Database/Utilities/DatabaseValidator.swift) checks the
   required schema tables.
-- [`ConfigurationService`](../src/WOA/Services/ConfigurationService.swift)
+- [`ConfigurationService`](../src/WOA/Impostazioni/Services/ConfigurationService.swift)
   serializes settings as JSON.

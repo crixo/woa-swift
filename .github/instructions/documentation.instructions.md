@@ -54,3 +54,15 @@ Avoid:
 ```swift
 fatalError()
 ```
+
+## Source Structure Documentation
+
+Document source organization as feature-first:
+
+- Business folders own each feature's views, view models, models, repositories,
+  and feature-specific services/utilities.
+- Use `Application`, `Shared`, `DesignSystem`, `Authentication`, `Database`,
+  `Infrastructure`, and `Resources` for cross-cutting concerns.
+- Preserve links to the actual feature or technical folder after source moves.
+- Do not describe `Views`, `ViewModels`, `Models`, `Repositories`, `Services`,
+  or `Utils` as the primary top-level source organization.

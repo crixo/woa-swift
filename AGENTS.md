@@ -45,6 +45,31 @@ location, error handling, logging, concurrency, path handling). That file
 is the canonical source for those rules; this file does not duplicate them
 to avoid drift between two "always-on" documents.
 
+## Feature-first source organization
+
+The source tree under `src/WOA` is organized primarily by business feature or
+entity, not by architectural layer. Put a feature's related view, view model,
+model, repository/service, and feature-specific utility in the same top-level
+feature folder. Keep architectural suffixes and file names, for example
+`PazienteDetailView.swift`, `PazienteDetailViewModel.swift`,
+`PatientRepository.swift`, and `DatabaseMigrationService.swift`.
+
+Use only a small set of cross-cutting technical folders:
+
+- `Application` for app startup, shell navigation, and app-wide coordination
+- `Shared` for components owned by no single feature
+- `DesignSystem` for reusable visual primitives
+- `Authentication` for Google/OAuth implementation
+- `Database` for database workflow, persistence, migrations, and SQLite utilities
+- `Infrastructure` for app-wide logging and infrastructure
+- `Resources` for plist, entitlements, and other resource files
+
+Do not recreate broad source roots such as `Views`, `ViewModels`, `Models`,
+`Repositories`, `Services`, or `Utils`. Layered architecture remains a runtime
+dependency rule; it does not determine the primary source folder. When adding
+a file, identify its owning business feature first, then use a cross-cutting
+folder only when no feature owns it.
+
 ## Plans and prompts
 
 - `.github/prompts/00_woa-architecture.prompt.md` defines project scope and

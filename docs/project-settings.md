@@ -5,6 +5,11 @@ This guide describes the checked-in WOA target configuration in
 [`Info.plist`](../src/WOA/Resources/Info.plist), and
 [`WOA.entitlements`](../src/WOA/Resources/WOA.entitlements).
 
+Source files follow the feature-first layout documented in
+[Application architecture](architecture.md). Xcode PBX groups must mirror the
+feature and technical folders rather than recreating broad root
+`Views`, `ViewModels`, `Models`, `Repositories`, `Services`, or `Utils` groups.
+
 ## Target configuration
 
 - Shared scheme: `WOA`.

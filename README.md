@@ -50,7 +50,7 @@ which is not included in the repository. Create it locally if Xcode reports
 that the project configuration is missing. To use the Google iOS OAuth client,
 set `GOOGLE_IOS_CLIENT_ID` in that file to the client whose reversed scheme
 matches `src/WOA/Resources/Info.plist`. Do not commit the local config. See
-[Google authentication](docs/GOOGLE_AUTH_SETUP.md).
+[Google authentication](docs/google_auth_setup.md).
 
 Select the **WOA** scheme. Set a development team under **Signing &
 Capabilities** if you need a signed local build.
@@ -155,8 +155,8 @@ Sparkle checks the configured appcast on its schedule (24 hours) and provides
 | [Database lifecycle](docs/database-lifecycle.md) | Database selection, sandbox permissions, storage, and recovery |
 | [Migrations](docs/migrations.md) | Migration authoring, runtime ledger, and audit history |
 | [Testing](docs/testing.md) | Test harness, isolation, coverage, and test guidance |
-| [Google authentication](docs/GOOGLE_AUTH_SETUP.md) | Current OAuth configuration and implementation limitations |
-| [Code-signing certificate](docs/SIGNING-CERTIFICATE.md) | Creating, using, verifying, and backing up the local signing identity |
+| [Google authentication](docs/google_auth_setup.md) | Current OAuth configuration and implementation limitations |
+| [Code-signing certificate](docs/signing-certificate.md) | Creating, using, verifying, and backing up the local signing identity |
 | [Sparkle](docs/sparkle.md) | Update configuration, appcast publishing, and checks |
 | [Xcode project settings](docs/project-settings.md) | Current plist, entitlements, packages, configuration, and settings behavior |
 | [GitHub Copilot guidance](docs/github-copilot.md) | Repository instruction, plan, prompt, and reviewer files |
