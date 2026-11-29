@@ -69,11 +69,6 @@ struct SettingsView: View {
                     }
 
                     Toggle("Richiedi autenticazione Google", isOn: $viewModel.googleAuthEnabled)
-
-                    Picker("Client Google", selection: $viewModel.googleAuthUseIOSClient) {
-                        Text("Desktop app").tag(false)
-                        Text("Client iOS").tag(true)
-                    }
                 }
 
                 Section("Pazienti modificati di recente") {

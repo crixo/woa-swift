@@ -45,12 +45,12 @@ cd woa-swift
 open src/WOA.xcodeproj
 ```
 
-The project references the ignored local file `src/Config/Secrets.xcconfig`,
+The project references the ignored local file `src/Config/Configurations.xcconfig`,
 which is not included in the repository. Create it locally if Xcode reports
 that the project configuration is missing. To use the Google iOS OAuth client,
 set `GOOGLE_IOS_CLIENT_ID` in that file to the client whose reversed scheme
 matches `src/WOA/Resources/Info.plist`. Do not commit the local config. See
-[Google authentication](docs/google_auth_setup.md).
+[Google authentication](docs/google-auth-setup.md).
 
 Select the **WOA** scheme. Set a development team under **Signing &
 Capabilities** if you need a signed local build.
@@ -123,7 +123,7 @@ Sparkle checks the configured appcast on its schedule (24 hours) and provides
 ## Troubleshooting
 
 - **Build fails opening the project configuration:** check for the ignored
-  `src/Config/Secrets.xcconfig` reference and create the local file if absent.
+  `src/Config/Configurations.xcconfig` reference and create the local file if absent.
 - **Database-backed screens are unavailable:** select a compatible database;
   review [database selection and recovery](docs/database-lifecycle.md).
 - **Tests cannot run:** tests require macOS, Xcode command-line tools, and
@@ -155,7 +155,7 @@ Sparkle checks the configured appcast on its schedule (24 hours) and provides
 | [Database lifecycle](docs/database-lifecycle.md) | Database selection, sandbox permissions, storage, and recovery |
 | [Migrations](docs/migrations.md) | Migration authoring, runtime ledger, and audit history |
 | [Testing](docs/testing.md) | Test harness, isolation, coverage, and test guidance |
-| [Google authentication](docs/google_auth_setup.md) | Current OAuth configuration and implementation limitations |
+| [Google authentication](docs/google-auth-setup.md) | Current OAuth configuration and implementation limitations |
 | [Code-signing certificate](docs/signing-certificate.md) | Creating, using, verifying, and backing up the local signing identity |
 | [Sparkle](docs/sparkle.md) | Update configuration, appcast publishing, and checks |
 | [Xcode project settings](docs/project-settings.md) | Current plist, entitlements, packages, configuration, and settings behavior |

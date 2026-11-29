@@ -38,8 +38,7 @@ struct WOA: App {
         WindowGroup {
             
             AuthGate(
-                isEnabled: settingsStore.settings.googleAuthEnabled ?? false,
-                clientType: (settingsStore.settings.googleAuthUseIOSClient ?? false) ? .ios : .desktop
+                isEnabled: settingsStore.settings.googleAuthEnabled ?? false
             ) {
                 MainView(settingsStore: settingsStore)
             }

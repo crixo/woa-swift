@@ -1,0 +1,5 @@
+// Configuration settings file format documentation can be found at:
+// https://developer.apple.com/documentation/xcode/adding-a-build-configuration-file-to-your-project
+// GOOGLE_CLIENT_ID = 735496277336-2mc41fmcl9g58ei3sq8r8r0oqlem768m.apps.googleusercontent.com
+// GOOGLE_CLIENT_SECRET = 
+GOOGLE_IOS_CLIENT_ID = 735496277336-d8csilcga97a2289aseh4n22bu4nukqi.apps.googleusercontent.com

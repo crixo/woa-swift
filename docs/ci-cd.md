@@ -63,7 +63,7 @@ builds and packages locally and then rolls back local Git changes. See
 - **Package resolution fails:** run the `xcodebuild -resolvePackageDependencies`
   command above and inspect Xcode's package-resolution output.
 - **Unsigned Debug build fails:** inspect the Codemagic build log; confirm the
-  WOA project, shared scheme, local `Secrets.xcconfig` requirement, and SDK
+  WOA project, shared scheme, local `Configurations.xcconfig` requirement, and SDK
   configuration.
 - **Release workflow fails on `--app-name`:** this is a checked-in workflow /
   script interface mismatch; the script has no such option.

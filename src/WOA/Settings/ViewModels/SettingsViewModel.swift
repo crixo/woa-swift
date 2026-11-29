@@ -5,7 +5,6 @@ final class SettingsViewModel: ObservableObject {
     @Published var draft: AppSettings
     @Published var lastModifiedPatientsLimitText: String
     @Published var googleAuthEnabled: Bool
-    @Published var googleAuthUseIOSClient: Bool
     @Published var validationMessage: String?
     @Published var saveErrorMessage: String?
 
@@ -18,7 +17,6 @@ final class SettingsViewModel: ObservableObject {
         draft = settingsStore.settings
         settingsFilePath = settingsStore.settingsFilePath
         googleAuthEnabled = settingsStore.settings.googleAuthEnabled ?? false
-        googleAuthUseIOSClient = settingsStore.settings.googleAuthUseIOSClient ?? false
         lastModifiedPatientsLimitText = String(settingsStore.settings.effectiveLastModifiedPatientsLimit)
     }
 
@@ -33,7 +31,6 @@ final class SettingsViewModel: ObservableObject {
     func resetDraft() {
         draft = settingsStore.settings
         googleAuthEnabled = settingsStore.settings.googleAuthEnabled ?? false
-        googleAuthUseIOSClient = settingsStore.settings.googleAuthUseIOSClient ?? false
         lastModifiedPatientsLimitText = String(settingsStore.settings.effectiveLastModifiedPatientsLimit)
         validationMessage = nil
         saveErrorMessage = nil
@@ -50,7 +47,6 @@ final class SettingsViewModel: ObservableObject {
         }
 
         draft.googleAuthEnabled = googleAuthEnabled
-        draft.googleAuthUseIOSClient = googleAuthUseIOSClient
         draft.lastModifiedPatientsLimit = limit
 
         do {

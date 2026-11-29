@@ -21,9 +21,6 @@ src/WOA.xcodeproj/xcuserdata/
 src/WOA.xcodeproj/project.xcworkspace/xcuserdata/
 src/WOA.xcodeproj/project.xcworkspace/contents.xcworkspacedata
 
-# Secrets
-src/Config/Secrets.xcconfig
-
 # Xcode UI state
 *.xcuserstate
 
@@ -54,5 +51,3 @@ Package.resolved
 
 ## Local logs / runtime artifacts
 *.log
-
-

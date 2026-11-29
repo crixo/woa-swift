@@ -42,7 +42,6 @@ sheet, or popover.
 - Theme
 - Log level
 - Google authentication enabled
-- Google authentication client type
 - Last modified patients limit
 
 The limit must parse as a positive `Int`. Blank, negative, zero, and

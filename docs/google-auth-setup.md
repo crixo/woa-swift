@@ -13,9 +13,8 @@ The checked-in physical plist is
 - `GoogleIOSClientID`, set from the `GOOGLE_IOS_CLIENT_ID` build setting.
 - A fixed custom URL scheme for the configured OAuth client ID. The scheme
   must match the reversed client ID.
-- No `GoogleClientID` or `GoogleClientSecret` keys for the Desktop client.
 
-The Xcode project references `src/Config/Secrets.xcconfig`; that file is
+The Xcode project references `src/Config/Configurations.xcconfig`; that file is
 ignored by Git and is not included. Create it locally with the appropriate
 `GOOGLE_IOS_CLIENT_ID` value if you use the iOS OAuth client. The client ID must
 match the reversed scheme already present in `Info.plist`; changing clients
@@ -23,30 +22,22 @@ requires updating that scheme as well. Never commit OAuth credentials or
 private keys. Values compiled into `Info.plist` can be read from the app
 bundle; installed-app client IDs are not secrets.
 
-The app links AppAuth and has the network client/server sandbox entitlements
-needed for API calls, loopback auth, and Google redirects. The alternative
-Desktop client path exists in code, but this repository does not currently
-provide its required plist keys.
+The app links AppAuth and has the network client sandbox entitlement needed
+for API calls and Google redirects. Google authentication uses only the iOS
+OAuth client flow, with its custom URL scheme redirect; no client secret or
+loopback listener is used.
 
 ## Enable sign-in
 
-The Settings view exposes **Richiedi autenticazione Google** and a client
-picker. The default client choice is **Desktop app**; select **Client iOS**
-when the configured iOS client ID and URL scheme are in place. Enabling Google
-auth requires the selected client configuration in the built app's plist.
+The Settings view exposes **Richiedi autenticazione Google**. Configure the
+iOS OAuth client ID and matching URL scheme before enabling sign-in.
 
-For Google Cloud, configure an OAuth consent screen and a Desktop or iOS OAuth
-client as appropriate. The app requests OpenID, email, profile, and
+For Google Cloud, configure an OAuth consent screen and an iOS OAuth client.
+The app requests OpenID, email, profile, and
 `https://www.googleapis.com/auth/gmail.send` during interactive sign-in. Add
 the Gmail API if the Gmail service will be used. Google's console requirements,
 testing-user restrictions, and verification rules can change; consult current
 Google documentation.
-
-> **Current startup limitation:** `WOA.init()` loads settings and then replaces
-> the loaded store with a new default store. This means the app may not apply a
-> saved Google-auth toggle/client selection at launch. See
-> [Project settings](project-settings.md). The settings UI can save the
-> preferences, but this startup defect must be fixed before relying on them.
 
 ## Sign-in behavior
 
@@ -55,9 +46,10 @@ Google documentation.
   a stored session, then verifies the Google browser session using the default
   browser. The browser check has a 120-second timeout.
 - Interactive login requests offline access and asks the user to select an
-  account and consent. The Desktop client uses a loopback redirect; the iOS
-  client uses its custom URL scheme.
-- A stored session created by the other client type is discarded.
+  account and consent. The app uses its custom URL scheme to receive the
+  authorization response.
+- Stored sessions from the former Desktop client are discarded; only sessions
+  created by the iOS OAuth client are accepted.
 - Offline startup is allowed only if an earlier online check or interactive
   sign-in succeeded. The remembered-success flag is in `UserDefaults` and has
   no age limit.
@@ -72,8 +64,8 @@ This is a client-side UI gate, not server-side access control for local data.
 AppAuth authorization state is archived to the macOS Keychain using the
 `google.oauth.authstate` account and the app bundle identifier as service.
 Refreshed tokens are persisted. Do not put OAuth tokens in settings JSON,
-logs, or source control. The last-successful-startup and OAuth client-type
-markers are small `UserDefaults` values, not the token store.
+logs, or source control. The last-successful-startup flag and OAuth client
+marker are small `UserDefaults` values, not the token store.
 
 `GmailService.send(to:subject:body:isHTML:cc:bcc:)` requires the granted
 `gmail.send` scope, obtains a fresh access token, and sends to the Gmail API.
@@ -84,14 +76,11 @@ implement attachments.
 ## Troubleshooting
 
 - **Missing Google client configuration:** inspect the built
-  `WOA.app/Contents/Info.plist`; confirm the iOS client ID build setting or,
-  for Desktop, the absent required plist keys.
+  `WOA.app/Contents/Info.plist`; confirm the iOS client ID build setting.
 - **Google iOS redirect does not return to WOA:** ensure the URL scheme exactly
   matches the reverse of `GoogleIOSClientID`.
-- **Browser authorization cannot reach the app:** check the sandbox's network
-  server entitlement and local loopback access.
-- **Google auth choice reverts or does not apply after relaunch:** the current
-  settings-store initialization defect is documented above.
+- **Browser authorization cannot reach the app:** ensure the URL scheme
+  matches the configured client ID and that WOA is registered for the scheme.
 - **Gmail send reports missing scope:** sign in again and grant the Gmail send
   permission.
 - **OAuth testing users cannot sign in:** check the consent screen audience

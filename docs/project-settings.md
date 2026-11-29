@@ -27,13 +27,13 @@ feature and technical folders rather than recreating broad root
 
 ## Local OAuth configuration
 
-The project references `src/Config/Secrets.xcconfig`, but the file is absent
+The project references `src/Config/Configurations.xcconfig`, but the file is absent
 from the repository and ignored by `.gitignore`. If Xcode reports that this
 project configuration is missing, create the local file; set
 `GOOGLE_IOS_CLIENT_ID` there when configuring the Google iOS client. The
 `Info.plist` URL scheme is currently literal and must match the reversed OAuth
-client ID. Desktop OAuth is not configured in the plist: the
-`GoogleClientID` and `GoogleClientSecret` keys are absent.
+client ID. Google sign-in supports only this iOS OAuth client flow; the app
+does not use a client secret or a loopback redirect.
 
 Do not commit OAuth private credentials or local configuration. Any values
 substituted into the built Info.plist are visible in the app bundle.
@@ -48,7 +48,7 @@ The `CODE_SIGN_ENTITLEMENTS` build setting points to this file.
 
 `ConfigurationService` serializes `AppSettings` as JSON at
 `Application Support/WOA/configuration/app-settings.json`. It includes database
-connection details and bookmark, theme, log level, Google auth options, and
+connection details and bookmark, theme, log level, Google sign-in enabled state, and
 the recent-patient display limit. The limit defaults to 5 and must be positive
 when saved. Google tokens are stored in Keychain, not in this settings file.
 

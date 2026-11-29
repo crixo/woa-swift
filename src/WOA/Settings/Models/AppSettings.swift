@@ -26,9 +26,6 @@ struct AppSettings: Codable, Equatable {
     /// Optional on purpose: settings files saved before this property existed have no such key,
     /// and a missing key decodes as `nil` (treated as `false`) instead of failing the whole decode.
     var googleAuthEnabled: Bool? = nil
-    /// `true` = authenticate with the Google "iOS" OAuth client (no client secret, custom URL scheme redirect).
-    /// `nil`/`false` = the "Desktop app" client (client secret, loopback redirect). Optional for the same reason as above.
-    var googleAuthUseIOSClient: Bool? = nil
     /// Number of recently modified patients shown in patient search.
     /// Optional for backward compatibility with settings JSON saved before this setting existed.
     var lastModifiedPatientsLimit: Int? = nil

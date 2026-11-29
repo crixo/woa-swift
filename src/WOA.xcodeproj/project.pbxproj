@@ -155,7 +155,7 @@
 		6BA1FD7B308D3F7900092371 /* ConsultoEditViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultoEditViewModel.swift; sourceTree = "<group>"; };
 		6BA1FD7D308D412100092371 /* ConsultoEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultoEditView.swift; sourceTree = "<group>"; };
 		6BA28AAE3076FABA000FCEE6 /* OptionalDatePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OptionalDatePicker.swift; sourceTree = "<group>"; };
-		6BB8E07330AA1FDF00EBE923 /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		6BB8E07330AA1FDF00EBE923 /* Configurations.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Configurations.xcconfig; sourceTree = "<group>"; };
 		6BB8E07530AA221D00EBE923 /* AuthGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthGate.swift; sourceTree = "<group>"; };
 		6BB8E07630AA221D00EBE923 /* DefaultBrowserUserAgent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultBrowserUserAgent.swift; sourceTree = "<group>"; };
 		6BB8E07730AA221D00EBE923 /* GmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GmailService.swift; sourceTree = "<group>"; };
@@ -612,7 +612,7 @@
 		6BB8E07230AA1F5800EBE923 /* Config */ = {
 			isa = PBXGroup;
 			children = (
-				6BB8E07330AA1FDF00EBE923 /* Secrets.xcconfig */,
+				6BB8E07330AA1FDF00EBE923 /* Configurations.xcconfig */,
 			);
 			path = Config;
 			sourceTree = "<group>";
@@ -874,7 +874,7 @@
 		};
 		86D58CE9F1D602329857A99D /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6BB8E07330AA1FDF00EBE923 /* Secrets.xcconfig */;
+			baseConfigurationReference = 6BB8E07330AA1FDF00EBE923 /* Configurations.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;
@@ -920,7 +920,7 @@
 		};
 		BB2BE60C1B80234BD4F02078 /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 6BB8E07330AA1FDF00EBE923 /* Secrets.xcconfig */;
+			baseConfigurationReference = 6BB8E07330AA1FDF00EBE923 /* Configurations.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ANALYZER_NONNULL = YES;

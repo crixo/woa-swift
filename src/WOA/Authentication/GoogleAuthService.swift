@@ -2,24 +2,11 @@ import AppKit
 import AppAuth
 import Foundation
 
-// MARK: - Client type
-
-/// Which kind of Google OAuth client the app authenticates with.
-enum GoogleClientType: String {
-    /// "Desktop app" client. The browser returns to a local listener on 127.0.0.1.
-    /// Google requires the client secret for the code exchange (it is not confidential).
-    case desktop
-    /// "iOS" client. No client secret. The browser returns through a custom URL scheme
-    /// (`com.googleusercontent.apps.<id>:/oauth2redirect`) registered by the app.
-    case ios
-}
-
 // MARK: - Configuration
 
 /// Reads the OAuth client credentials from Info.plist.
 ///
-/// Desktop client:  GoogleClientID, GoogleClientSecret
-/// iOS client:      GoogleIOSClientID  (+ a URL scheme registered in Info.plist, see GOOGLE_AUTH_SETUP.md)
+/// GoogleIOSClientID uses the custom URL scheme registered in Info.plist.
 enum GoogleAuthConfig {
     static let issuer = URL(string: "https://accounts.google.com")!
 
@@ -32,12 +19,8 @@ enum GoogleAuthConfig {
     /// Generous, because if the browser is not signed in to Google the user signs in during this check.
     static let browserCheckTimeout: TimeInterval = 120
 
-    // Desktop client
-    static var clientID: String { value(for: "GoogleClientID") }
-    static var clientSecret: String { value(for: "GoogleClientSecret") }
-
-    // iOS client
     static var iosClientID: String { value(for: "GoogleIOSClientID") }
+    static var isConfigured: Bool { iosRedirectURL != nil }
 
     /// `com.googleusercontent.apps.<client id prefix>:/oauth2redirect`, derived from the iOS client ID.
     static var iosRedirectURL: URL? {
@@ -48,13 +31,6 @@ enum GoogleAuthConfig {
         return URL(string: "com.googleusercontent.apps.\(prefix):/oauth2redirect")
     }
 
-    static func isConfigured(for type: GoogleClientType) -> Bool {
-        switch type {
-        case .desktop: return !clientID.isEmpty && !clientSecret.isEmpty
-        case .ios: return iosRedirectURL != nil
-        }
-    }
-
     private static func value(for key: String) -> String {
         (Bundle.main.object(forInfoDictionaryKey: key) as? String) ?? ""
     }
@@ -63,20 +39,16 @@ enum GoogleAuthConfig {
 // MARK: - Errors
 
 enum GoogleAuthError: LocalizedError {
-    case missingConfiguration(GoogleClientType)
+    case missingConfiguration
     case discoveryFailed(String)
-    case loopbackFailed(String)
     case notSignedIn
     case cancelled
 
     var errorDescription: String? {
         switch self {
-        case .missingConfiguration(.desktop):
-            return "Google client ID/secret are missing from Info.plist (GoogleClientID, GoogleClientSecret)."
-        case .missingConfiguration(.ios):
+        case .missingConfiguration:
             return "The Google iOS client ID is missing or invalid in Info.plist (GoogleIOSClientID)."
         case .discoveryFailed(let m): return "Could not reach Google: \(m)"
-        case .loopbackFailed(let m): return "Could not start the local sign-in listener: \(m)"
         case .notSignedIn: return "You are not signed in with Google."
         case .cancelled: return "Sign-in was cancelled."
         }
@@ -91,7 +63,7 @@ private final class AuthStateSaver: NSObject, OIDAuthStateChangeDelegate {
     func didChange(_ state: OIDAuthState) { persist(state) }
 }
 
-// MARK: - Receives the custom-URL-scheme redirect (iOS client type)
+// MARK: - Receives the custom-URL-scheme redirect
 
 /// macOS delivers a custom-scheme URL to the app as an Apple Event ("get URL").
 private final class RedirectReceiver: NSObject {
@@ -124,14 +96,12 @@ final class GoogleAuthService: ObservableObject {
 
     @Published private(set) var state: State = .checking
 
-    /// Which OAuth client to use. Set (by `AuthGate`) before the launch check.
-    var clientType: GoogleClientType = .desktop
-
     private static let keychainAccount = "google.oauth.authstate"
     /// True when the last launch-time check (or interactive sign-in) succeeded online.
     private static let checkSucceededKey = "GoogleAuth.lastStartupCheckSucceeded"
-    /// Which client type created the stored session (tokens can't be refreshed by another client).
+    /// Legacy marker used to discard sessions created by the former Desktop client flow.
     private static let sessionClientTypeKey = "GoogleAuth.sessionClientType"
+    private static let iosClientMarker = "ios"
 
     private var authState: OIDAuthState?
     private var saver: AuthStateSaver?
@@ -162,7 +132,7 @@ final class GoogleAuthService: ObservableObject {
     /// | Situation                                              | Result                                           |
     /// |--------------------------------------------------------|--------------------------------------------------|
     /// | No stored session                                      | login screen (browser sign-in)                   |
-    /// | Stored session made by the other client type           | session dropped, login screen                    |
+    /// | Stored session created by the former Desktop client    | session dropped, login screen                    |
     /// | Online, browser still signed in to the same account    | signed in                                        |
     /// | Online, browser signed out                             | Google's sign-in page opens in the browser       |
     /// | Online, other account / sign-in not completed          | stored session dropped, login screen             |
@@ -174,8 +144,8 @@ final class GoogleAuthService: ObservableObject {
         startupCheckDone = true
         state = .checking
 
-        guard GoogleAuthConfig.isConfigured(for: clientType) else {
-            state = .failed(GoogleAuthError.missingConfiguration(clientType).localizedDescription)
+        guard GoogleAuthConfig.isConfigured else {
+            state = .failed(GoogleAuthError.missingConfiguration.localizedDescription)
             return
         }
 
@@ -184,9 +154,8 @@ final class GoogleAuthService: ObservableObject {
             return
         }
 
-        // A session created by the other client type can't be refreshed by this one: start clean.
-        let storedType = UserDefaults.standard.string(forKey: Self.sessionClientTypeKey) ?? GoogleClientType.desktop.rawValue
-        guard storedType == clientType.rawValue else {
+        // Old Desktop-client tokens cannot be refreshed by the iOS client: start clean.
+        guard UserDefaults.standard.string(forKey: Self.sessionClientTypeKey) == Self.iosClientMarker else {
             forgetSession()
             state = .signedOut
             return
@@ -254,8 +223,8 @@ final class GoogleAuthService: ObservableObject {
     // MARK: Interactive sign in (default browser)
 
     func signIn() async {
-        guard GoogleAuthConfig.isConfigured(for: clientType) else {
-            state = .failed(GoogleAuthError.missingConfiguration(clientType).localizedDescription)
+        guard GoogleAuthConfig.isConfigured else {
+            state = .failed(GoogleAuthError.missingConfiguration.localizedDescription)
             return
         }
         state = .signingIn
@@ -338,32 +307,16 @@ final class GoogleAuthService: ObservableObject {
         scopes: [String] = GoogleAuthConfig.scopes,
         offline: Bool = true
     ) async throws -> OIDAuthState {
-        guard GoogleAuthConfig.isConfigured(for: clientType) else {
-            throw GoogleAuthError.missingConfiguration(clientType)
+        guard GoogleAuthConfig.isConfigured else {
+            throw GoogleAuthError.missingConfiguration
         }
         let configuration = try await discoverConfiguration()
 
-        // How the browser comes back to the app depends on the client type.
-        var loopback: OIDRedirectHTTPHandler?
-        let redirectURL: URL
-        switch clientType {
-        case .desktop:
-            // Loopback redirect (http://127.0.0.1:<random port>), served by AppAuth.
-            let handler = OIDRedirectHTTPHandler(successURL: nil)
-            var listenerError: NSError?
-            let url = handler.startHTTPListener(&listenerError)
-            if let listenerError { throw GoogleAuthError.loopbackFailed(listenerError.localizedDescription) }
-            loopback = handler
-            redirectURL = url
-        case .ios:
-            // Custom URL scheme, delivered to the app as an Apple Event.
-            guard let url = GoogleAuthConfig.iosRedirectURL else {
-                throw GoogleAuthError.missingConfiguration(.ios)
-            }
-            installRedirectReceiver()
-            redirectURL = url
+        // The iOS OAuth client redirects through the app's registered custom URL scheme.
+        guard let redirectURL = GoogleAuthConfig.iosRedirectURL else {
+            throw GoogleAuthError.missingConfiguration
         }
-        defer { loopback?.cancelHTTPListener() }
+        installRedirectReceiver()
         defer { activeFlow = nil }
 
         var parameters: [String: String] = [:]
@@ -373,34 +326,20 @@ final class GoogleAuthService: ObservableObject {
         if offline { parameters["access_type"] = "offline" }
         if let loginHint { parameters["login_hint"] = loginHint }
 
-        let request: OIDAuthorizationRequest
-        switch clientType {
-        case .desktop:
-            request = OIDAuthorizationRequest(
-                configuration: configuration,
-                clientId: GoogleAuthConfig.clientID,
-                clientSecret: GoogleAuthConfig.clientSecret,
-                scopes: scopes,
-                redirectURL: redirectURL,
-                responseType: OIDResponseTypeCode,
-                additionalParameters: parameters
-            )
-        case .ios:
-            // No client secret: authorization code + PKCE only.
-            request = OIDAuthorizationRequest(
-                configuration: configuration,
-                clientId: GoogleAuthConfig.iosClientID,
-                scopes: scopes,
-                redirectURL: redirectURL,
-                responseType: OIDResponseTypeCode,
-                additionalParameters: parameters
-            )
-        }
+        // No client secret: authorization code + PKCE only.
+        let request = OIDAuthorizationRequest(
+            configuration: configuration,
+            clientId: GoogleAuthConfig.iosClientID,
+            scopes: scopes,
+            redirectURL: redirectURL,
+            responseType: OIDResponseTypeCode,
+            additionalParameters: parameters
+        )
 
         let timeoutTask = timeout.map { seconds in
             Task { @MainActor in
                 try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
-                self.activeFlow?.cancel(completion: nil)
+                await self.activeFlow?.cancel()
             }
         }
         defer { timeoutTask?.cancel() }
@@ -420,15 +359,22 @@ final class GoogleAuthService: ObservableObject {
                     continuation.resume(throwing: error ?? GoogleAuthError.notSignedIn)
                 }
             }
-            loopback?.currentAuthorizationFlow = flow   // desktop: lets the listener resume the flow
-            self.activeFlow = flow                      // ios: the Apple Event handler resumes it
+            self.activeFlow = flow
         }
     }
 
     /// Registers the handler that receives `com.googleusercontent.apps.<id>:/oauth2redirect?code=…`.
     private func installRedirectReceiver() {
         let receiver = RedirectReceiver { [weak self] url in
-            _ = self?.activeFlow?.resumeExternalUserAgentFlow(with: url)
+            guard let self, let activeFlow = self.activeFlow else { return }
+            do {
+                _ = try activeFlow.resumeExternalUserAgentFlow(url)
+            } catch {
+                AppLogger.warning(
+                    "Google authentication: could not resume external user-agent flow "
+                    + "(\(error.localizedDescription))."
+                )
+            }
         }
         redirectReceiver = receiver   // NSAppleEventManager does not retain its handlers
         NSAppleEventManager.shared().setEventHandler(
@@ -478,7 +424,7 @@ final class GoogleAuthService: ObservableObject {
         do {
             let data = try NSKeyedArchiver.archivedData(withRootObject: authState, requiringSecureCoding: true)
             try KeychainStore.save(data, account: Self.keychainAccount)
-            UserDefaults.standard.set(clientType.rawValue, forKey: Self.sessionClientTypeKey)
+            UserDefaults.standard.set(Self.iosClientMarker, forKey: Self.sessionClientTypeKey)
         } catch {
             AppLogger.warning("Google authentication: could not store tokens in the Keychain: \(error.localizedDescription)")
         }

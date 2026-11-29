@@ -6,11 +6,11 @@ macOS 14.6 SDK are required for app builds.
 ## Configure the development environment
 
 Open `src/WOA.xcodeproj` and select the **WOA** scheme. The project references
-`src/Config/Secrets.xcconfig`, which is ignored by Git and absent from the
+`src/Config/Configurations.xcconfig`, which is ignored by Git and absent from the
 repository. If Xcode reports that this project configuration is missing,
 create the local file; set `GOOGLE_IOS_CLIENT_ID` there when configuring the
 Google iOS client. Do not put credentials in the repository. See
-[Google authentication](GOOGLE_AUTH_SETUP.md).
+[Google authentication](google-auth-setup.md).
 
 Set a development team under **Signing & Capabilities** for a local app build.
 The release scripts use the separate self-signed `CrixoDev` identity by
@@ -168,7 +168,7 @@ assets. See [Sparkle](sparkle.md).
 ## Troubleshooting
 
 - **Xcode cannot read a configuration file:** confirm the local ignored
-  `src/Config/Secrets.xcconfig` exists; see [Project settings](project-settings.md).
+  `src/Config/Configurations.xcconfig` exists; see [Project settings](project-settings.md).
 - **Release preflight rejects the worktree:** commit or stash changes, switch
   to `main`, and synchronize it with the configured remote.
 - **Signing identity not found:** create/import the certificate and check

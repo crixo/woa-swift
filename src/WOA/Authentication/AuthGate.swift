@@ -10,8 +10,6 @@ struct AuthGate<Content: View>: View {
     @EnvironmentObject private var auth: GoogleAuthService
 
     let isEnabled: Bool
-    /// Which Google OAuth client to use (`.desktop` needs a client secret, `.ios` does not).
-    var clientType: GoogleClientType = .desktop
     @ViewBuilder let content: () -> Content
 
     var body: some View {
@@ -33,7 +31,6 @@ struct AuthGate<Content: View>: View {
         }
         .task(id: isEnabled) {
             guard isEnabled else { return }
-            auth.clientType = clientType
             await auth.performStartupCheck()
         }
     }
