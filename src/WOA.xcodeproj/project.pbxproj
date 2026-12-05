@@ -41,6 +41,7 @@
 		6B7E3248306DB0E100C6A538 /* FormValidators.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7E3247306DB0D700C6A538 /* FormValidators.swift */; };
 		6B7E324A306DB5B600C6A538 /* FormField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7E3249306DB5B600C6A538 /* FormField.swift */; };
 		6B7E324C306DB61800C6A538 /* FormFieldStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B7E324B306DB61800C6A538 /* FormFieldStyle.swift */; };
+		6B8337EB30C47C0B00F38656 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 6B8337EA30C47C0B00F38656 /* Assets.xcassets */; };
 		6B9736143060772F002FB511 /* AnamnesiRemotaAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B9736133060772F002FB511 /* AnamnesiRemotaAddView.swift */; };
 		6B973616306078F2002FB511 /* ConsultoDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B973615306078F2002FB511 /* ConsultoDetailView.swift */; };
 		6B97361830607ABE002FB511 /* ConsultoAddView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B97361730607ABE002FB511 /* ConsultoAddView.swift */; };
@@ -143,6 +144,7 @@
 		6B7E3247306DB0D700C6A538 /* FormValidators.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormValidators.swift; sourceTree = "<group>"; };
 		6B7E3249306DB5B600C6A538 /* FormField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormField.swift; sourceTree = "<group>"; };
 		6B7E324B306DB61800C6A538 /* FormFieldStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FormFieldStyle.swift; sourceTree = "<group>"; };
+		6B8337EA30C47C0B00F38656 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6B9736133060772F002FB511 /* AnamnesiRemotaAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnamnesiRemotaAddView.swift; sourceTree = "<group>"; };
 		6B973615306078F2002FB511 /* ConsultoDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultoDetailView.swift; sourceTree = "<group>"; };
 		6B97361730607ABE002FB511 /* ConsultoAddView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsultoAddView.swift; sourceTree = "<group>"; };
@@ -657,6 +659,7 @@
 				D95FA83BAAA928615472A6D1 /* Info.plist */,
 				CAA83F52316EFEEE760B83B4 /* WOA.entitlements */,
 				AA0600000000000000000002 /* migrations */,
+				6B8337EA30C47C0B00F38656 /* Assets.xcassets */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -743,6 +746,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6B8337EB30C47C0B00F38656 /* Assets.xcassets in Resources */,
 				AA0600000000000000000001 /* migrations in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -854,6 +858,7 @@
 		50BB0C2A66182E3C9C7CB6CC /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WOA/Resources/WOA.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
@@ -900,6 +905,7 @@
 		9AD005322E5B47FC2F732629 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = WOA/Resources/WOA.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
