@@ -34,7 +34,12 @@ enum AppPaths {
 
     /// Destination URL for the imported application database.
     static func databaseFileURL() throws -> URL {
-        try databaseDirectory().appendingPathComponent("woa.db", isDirectory: false)
+        let formatter = DateFormatter()
+        formatter.dateFormat = "yyyy-MM-dd-HH-mm"
+
+        let timestamp = formatter.string(from: Date())
+        return try databaseDirectory()
+            .appendingPathComponent("woa_\(timestamp).db", isDirectory: false)
     }
 
     /// Destination URL for the persisted app configuration file.

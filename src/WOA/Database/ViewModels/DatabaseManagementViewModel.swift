@@ -40,9 +40,15 @@ final class DatabaseManagementViewModel: ObservableObject {
         return (try? isApplicationSupportDatabase(activeDatabaseURL)) == false
     }
 
+    private var configuredDatabaseURL: URL {
+        URL(fileURLWithPath: settingsStore.settings.databaseConnection.path).standardizedFileURL
+    }
+
     var canGrantDatabaseFolderAccess: Bool {
-        canCopyActiveDatabaseToApplicationSupport
-            && settingsStore.settings.databaseConnection.securityScopedDirectoryBookmark == nil
+        guard hasConfiguredDatabase,
+              (try? isApplicationSupportDatabase(configuredDatabaseURL)) == false else { return false }
+        return activeDatabaseURL == nil
+            || settingsStore.settings.databaseConnection.securityScopedDirectoryBookmark == nil
     }
 
     private let migrationService: DatabaseMigrationService
@@ -154,10 +160,14 @@ final class DatabaseManagementViewModel: ObservableObject {
 
         let previousSecurityScopedURL = activeSecurityScopedURL
         if isStale || resolvedURL.path != connection.path {
-            var settings = settingsStore.settings
-            settings.databaseConnection.path = resolvedURL.path
-            settings.databaseConnection.securityScopedBookmark = try makeSecurityScopedBookmark(for: resolvedURL)
-            try settingsStore.save(settings)
+            do {
+                var settings = settingsStore.settings
+                settings.databaseConnection.path = resolvedURL.path
+                settings.databaseConnection.securityScopedBookmark = try makeSecurityScopedBookmark(for: resolvedURL)
+                try settingsStore.save(settings)
+            } catch {
+                AppLogger.error("Unable to refresh database bookmark: \(error.localizedDescription)")
+            }
         }
         activeSecurityScopedURL = resolvedURL
         activeDatabaseURL = resolvedURL
@@ -195,10 +205,14 @@ final class DatabaseManagementViewModel: ObservableObject {
             let previousSecurityScopedURL = activeSecurityScopedURL
 
             if isStale || databaseURL.path != configuredURL.path {
-                var settings = settingsStore.settings
-                settings.databaseConnection.path = databaseURL.path
-                settings.databaseConnection.securityScopedDirectoryBookmark = try makeSecurityScopedBookmark(for: directoryURL)
-                try settingsStore.save(settings)
+                do {
+                    var settings = settingsStore.settings
+                    settings.databaseConnection.path = databaseURL.path
+                    settings.databaseConnection.securityScopedDirectoryBookmark = try makeSecurityScopedBookmark(for: directoryURL)
+                    try settingsStore.save(settings)
+                } catch {
+                    AppLogger.error("Unable to refresh folder bookmark: \(error.localizedDescription)")
+                }
             }
 
             activeSecurityScopedURL = directoryURL
@@ -366,10 +380,10 @@ final class DatabaseManagementViewModel: ObservableObject {
     }
 
     func grantDatabaseFolderAccessAndRetry() {
-        guard let databaseURL = activeDatabaseURL, canGrantDatabaseFolderAccess else { return }
+        guard canGrantDatabaseFolderAccess else { return }
+        let databaseURL = activeDatabaseURL ?? configuredDatabaseURL
         isLoading = true
-        migrationError = nil
-        connectionError = nil
+
 
         Task {
             do {
@@ -377,6 +391,8 @@ final class DatabaseManagementViewModel: ObservableObject {
                     isLoading = false
                     return
                 }
+                migrationError = nil
+                connectionError = nil
                 selectedDatabaseDirectoryURL = directoryURL
                 var settings = settingsStore.settings
                 settings.databaseConnection.securityScopedBookmark = nil
@@ -385,6 +401,7 @@ final class DatabaseManagementViewModel: ObservableObject {
 
                 let previousSecurityScopedURL = activeSecurityScopedURL
                 activeSecurityScopedURL = directoryURL
+                activeDatabaseURL = databaseURL
                 selectedDatabaseDirectoryURL = nil
                 previousSecurityScopedURL?.stopAccessingSecurityScopedResource()
                 await connectConfiguredDatabase(at: databaseURL)
@@ -467,6 +484,7 @@ final class DatabaseManagementViewModel: ObservableObject {
         isImporting = true
         validationError = nil
         connectionError = nil
+        let previousStatus = connectionStatus
         connectionStatus = "Validating"
 
         Task {
@@ -494,6 +512,7 @@ final class DatabaseManagementViewModel: ObservableObject {
                 let authorizedDirectoryURL: URL?
                 if isExternal, let selectedDatabaseURL {
                     guard let folderURL = try requestDatabaseFolderAccess(for: selectedDatabaseURL) else {
+                        connectionStatus = previousStatus
                         isImporting = false
                         return
                     }
