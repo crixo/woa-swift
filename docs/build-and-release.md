@@ -14,7 +14,7 @@ Google iOS client. Do not put credentials in the repository. See
 
 Set a development team under **Signing & Capabilities** for a local app build.
 The release scripts use the separate self-signed `CrixoDev` identity by
-default; see [Code-signing certificate](SIGNING-CERTIFICATE.md).
+default; see [Code-signing certificate](signing-certificate.md).
 
 ## Build and run locally
 
@@ -33,10 +33,10 @@ open build/DerivedData/Build/Products/Debug/WOA.app
 ```
 
 WOA requires a selected compatible database before database-backed screens are
-available. The implementation currently replaces its loaded settings store
-with a new default store during initialization, so saved database settings are
-not reliably restored at launch. This startup issue is detailed in
-[Database lifecycle](database-lifecycle.md) and [Project settings](project-settings.md).
+available. On launch, the database view reloads persisted settings, restores
+security-scoped access where possible, applies migrations, and reconnects.
+Bookmark and migration recovery behavior is detailed in
+[Database lifecycle](database-lifecycle.md).
 
 ## Run tests
 
@@ -102,7 +102,7 @@ asset and tag before pushing the appcast.
 
 The scripts create a self-signed signature, not a Developer ID signature; they
 do not notarize the app. A Gatekeeper warning can therefore occur. See
-[Code-signing certificate](SIGNING-CERTIFICATE.md).
+[Code-signing certificate](signing-certificate.md).
 
 ### Publish
 
@@ -169,7 +169,7 @@ assets. See [Sparkle](sparkle.md).
   to `main`, and synchronize it with the configured remote.
 - **Signing identity not found:** create/import the certificate and check
   `security find-identity -p codesigning`; see
-  [Code-signing certificate](SIGNING-CERTIFICATE.md).
+  [Code-signing certificate](signing-certificate.md).
 - **Sparkle tool not found:** build once to fetch Swift packages, set
   `SPARKLE_BIN`, or pass `--sparkle-bin` to the orchestrator.
 - **Release stops after tag push:** do not delete the published tag; rerun the

@@ -69,4 +69,4 @@ with `xmllint` when that utility is installed. To diagnose a missing update:
 
 WOA's release scripts use a self-signed code-signing certificate and do not
 notarize the app. This is separate from Sparkle's EdDSA archive signature.
-See [Code-signing certificate](SIGNING-CERTIFICATE.md).
+See [Code-signing certificate](signing-certificate.md).

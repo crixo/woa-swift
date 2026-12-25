@@ -43,7 +43,7 @@ directory:
 
 | Data | Location under `Application Support/WOA` |
 |---|---|
-| Managed SQLite copy | `database/woa.db` |
+| Managed SQLite copy | `database/woa_<timestamp>.db` |
 | JSON configuration | `configuration/app-settings.json` |
 | Log file | `logs/app.log` |
 | Cache directory | `cache/` |
@@ -57,14 +57,16 @@ logs, and the managed SQLite database belong in Application Support. A
 security-scoped bookmark is used only for the external database folder the
 user selected.
 
-## Important current startup limitation
+## Startup restoration
 
-`WOA.init()` calls `load()` on an `AppSettingsStore`, then assigns a second,
-fresh store to the same state property. The root view receives this new store,
-so saved database configuration and settings are not reliably restored at
-startup. The database-selection and bookmark flows are implemented, but
-relaunch restoration is currently blocked by this initialization defect. Do not
-assume an existing selection will survive relaunch until the code is corrected.
+`WOA.init()` loads the persisted `AppSettingsStore` once and passes the same
+store to `MainView`. `DatabaseManagementView` calls
+`DatabaseManagementViewModel.loadSettings()` when it appears; that method loads
+settings again, resolves an application-owned database or its security-scoped
+bookmark, applies pending migrations, validates the schema, and reconnects.
+Persisted theme and preference values are therefore available at startup.
+External database access can still require a valid bookmark or explicit folder
+access recovery if macOS revoked the permission.
 
 ## Relevant implementation
 
@@ -75,5 +77,5 @@ assume an existing selection will survive relaunch until the code is corrected.
 - [`AppPaths`](../src/WOA/Database/Utilities/AppPaths.swift) defines app-owned storage URLs.
 - [`DatabaseValidator`](../src/WOA/Database/Utilities/DatabaseValidator.swift) checks the
   required schema tables.
-- [`ConfigurationService`](../src/WOA/Impostazioni/Services/ConfigurationService.swift)
+- [`ConfigurationService`](../src/WOA/Settings/Services/ConfigurationService.swift)
   serializes settings as JSON.

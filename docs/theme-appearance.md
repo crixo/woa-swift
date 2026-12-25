@@ -20,21 +20,21 @@ selection remains in effect on the next launch.
 ## Implementation
 
 Theme is represented by `AppSettings.Theme` (`system`, `light`, and `dark`) in
-[`AppSettings.swift`](../src/WOA/Impostazioni/Models/AppSettings.swift). It is part of the
+[`AppSettings.swift`](../src/WOA/Settings/Models/AppSettings.swift). It is part of the
 existing application settings model and uses the existing JSON settings
 persistence; no separate theme storage or database field was added.
 
 The implementation involves these code paths:
 
-1. [`SettingsView.swift`](../src/WOA/Impostazioni/Views/SettingsView.swift) binds the picker
+1. [`SettingsView.swift`](../src/WOA/Settings/Views/SettingsView.swift) binds the picker
    to `SettingsViewModel.draft.theme`. When it changes, the view asks the
    ViewModel to preview the new value.
-2. [`SettingsViewModel.swift`](../src/WOA/Impostazioni/ViewModels/SettingsViewModel.swift)
+2. [`SettingsViewModel.swift`](../src/WOA/Settings/ViewModels/SettingsViewModel.swift)
    coordinates previewing, saving, and discarding the settings draft. The
    ViewModel is retained by `MainView` while Settings is open so store updates
    during preview do not recreate the draft. It is refreshed from persisted
    settings when Settings is opened again.
-3. [`AppSettingsStore.swift`](../src/WOA/Impostazioni/Services/AppSettingsStore.swift)
+3. [`AppSettingsStore.swift`](../src/WOA/Settings/Services/AppSettingsStore.swift)
    keeps an optional, in-memory theme preview separate from the persisted
    `settings`. `appearanceTheme` resolves to the preview when present and to
    the saved theme otherwise. Saving updates the persisted settings and clears

@@ -76,5 +76,5 @@ builds and packages locally and then rolls back local Git changes. See
 ## Related guides
 
 - [Build, release, and installation](build-and-release.md)
-- [Code-signing certificate](SIGNING-CERTIFICATE.md)
+- [Code-signing certificate](signing-certificate.md)
 - [Sparkle](sparkle.md)

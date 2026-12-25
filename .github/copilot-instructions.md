@@ -45,7 +45,7 @@ AnamnesiRemota/
 Trattamento/
 Valutazione/
 Esame/
-Impostazioni/
+Settings/
 Database/
 Shared/
 Application/
