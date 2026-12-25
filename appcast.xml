@@ -3,6 +3,14 @@
     <channel>
         <title>WOA</title>
         <item>
+            <title>0.6.0</title>
+            <pubDate>Fri, 25 Dec 2026 19:32:12 +0100</pubDate>
+            <sparkle:version>0.6.0</sparkle:version>
+            <sparkle:shortVersionString>0.6.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.6</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/crixo/woa-swift/releases/download/v0.6.0/WOA-0.6.0.app.zip" length="2536715" type="application/octet-stream" sparkle:edSignature="DGq77D5vUahrmEpiEdHB+vUm3UAblYzTB4AsshlezC64IqS+fRv0UlUrJj2gVFnfua+aulxozcOA06skXrCDDw=="/>
+        </item>
+        <item>
             <title>0.5.0</title>
             <pubDate>Sat, 21 Nov 2026 15:17:37 +0100</pubDate>
             <sparkle:version>0.5.0</sparkle:version>
