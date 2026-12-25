@@ -365,7 +365,7 @@ Do not unnecessarily expand the reporting scope beyond the user's requested scop
 
 ## Invocation examples
 
-The invocation defines **what to review**. This agent and its skills define **how to review it**. See `.github/bug-finder/README.md` for the complete list of copy-paste prompts.
+The invocation defines **what to review**. This agent and its skills define **how to review it**. See `.github/docs/bug-finder/README.md` for the complete list of copy-paste prompts.
 
 Minimal invocation:
 

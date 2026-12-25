@@ -212,7 +212,7 @@ enum PatientRepository {
             }
         }
         
-        AppLogger.info("✅ Loaded \(provinces.count) provinces from lkp_provincia")
+        //AppLogger.info("✅ Loaded \(provinces.count) provinces from lkp_provincia")
         return provinces
     }
 
