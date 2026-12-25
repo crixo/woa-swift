@@ -18,19 +18,15 @@ default; see [Code-signing certificate](SIGNING-CERTIFICATE.md).
 
 ## Build and run locally
 
-Debug build (configure a development team in Xcode first):
+Run the unsigned Debug build used for local code verification:
 
 ```bash
-xcodebuild \
-  -project src/WOA.xcodeproj \
-  -scheme WOA \
-  -configuration Debug \
-  -destination 'platform=macOS' \
-  -derivedDataPath build/DerivedData \
-  build
+bash scripts/build.sh
 ```
 
-Run from Xcode with **Product → Run**, or open the built app:
+The script builds the `WOA` scheme without code signing and stores derived
+data in the ignored `build/DerivedData` directory. Run from Xcode with
+**Product → Run**, or open the built app:
 
 ```bash
 open build/DerivedData/Build/Products/Debug/WOA.app

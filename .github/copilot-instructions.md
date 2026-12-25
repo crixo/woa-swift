@@ -275,7 +275,15 @@ Never build paths using string concatenation.
 ## Github Copilot Instructions
 
 ### Generated code validation.
-Do not validate the generated code unless explicitly requested by the prompt. If the prompt does not request validation, assume the generated code is correct and complete.
+On Windows, skip both build and test commands and report that the macOS/Xcode
+validation environment is unavailable.
+
+After changing application code, run `bash scripts/build.sh` from the repository
+root. Treat a nonzero exit code as a build failure; do not report success unless
+the script exits with code 0. For changes to tests or SwiftPM test configuration,
+also run `bash scripts/test.sh`. If the required tools or local Xcode
+configuration are unavailable, report that validation could not be completed.
+Documentation-only changes do not require a build.
 
 ### Plan Files
 - Plan files must be stored in the `.github/plans/` folder at the root of the repository
